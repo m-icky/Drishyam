@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node -e \"const fs=require('fs'); fs.mkdirSync('public/ffmpeg', {recursive:true}); fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.js', 'public/ffmpeg/ffmpeg-core.js'); fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm', 'public/ffmpeg/ffmpeg-core.wasm');\" && vite build",
+    "preview": "vite preview",
+    "postinstall": "node -e \"const fs=require('fs'); fs.mkdirSync('public/ffmpeg', {recursive:true}); fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.js', 'public/ffmpeg/ffmpeg-core.js'); fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm', 'public/ffmpeg/ffmpeg-core.wasm');\""
   },
   "dependencies": {
     "@ffmpeg/core": "^0.12.6",
